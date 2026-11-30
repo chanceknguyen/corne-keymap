@@ -63,7 +63,9 @@ Every build checks the RP2040 UF2 structure. The initial build also passed a com
 4. Repeat for the other half using the same UF2. Reconnect the halves with USB power disconnected, then reconnect USB.
 5. Check letters on both halves, both Shift keys, each thumb tap/hold, modifier shortcuts, and navigation/mouse/media layers.
 
-QMK versions can change the split transport, so both halves should use the same firmware build.
+Current installation (November 30, 2026): only the left half was reflashed. The right half retained its existing firmware, and the user confirmed that the keyboard works. No right-half reflash was needed.
+
+For future updates, QMK versions can change the split transport. If the halves stop communicating after an update, install the same build on both halves.
 
 ## Original firmware backup
 

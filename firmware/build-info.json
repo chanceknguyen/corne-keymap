@@ -12,8 +12,9 @@
       "flash_id": "0xE4649C32E7271A2C",
       "flash_verified": true,
       "application_usb_product": "Corne v4",
-      "physical_side": "not yet identified"
+      "physical_side": "left"
     }
   ],
-  "other_half_status": "awaiting USB connection and bootloader"
+  "other_half_status": "Right half retained its existing firmware; user confirmed the keyboard works without reflashing it.",
+  "user_validation": "User reported the keyboard works on 2026-11-30."
 }
