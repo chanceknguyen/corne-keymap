@@ -1,0 +1,19 @@
+{
+  "built_on": "2026-11-30",
+  "keyboard": "crkbd/rev4_1/standard",
+  "qmk_revision": "261e936c14c7b732a2fd6c9bd2a5ac4f405a987f",
+  "compiler": "Arm GNU Toolchain 15.3.rel2",
+  "qmk_cli": "1.2.0",
+  "uf2_bytes": 122368,
+  "uf2_sha256": "a487b9fac23d11c476cc9b1ba004614c94c678610731157917deea2c4c3343a0",
+  "keymap_verification": "RP2040 UF2 structure and all 294 physical key bindings passed",
+  "flashed_controllers": [
+    {
+      "flash_id": "0xE4649C32E7271A2C",
+      "flash_verified": true,
+      "application_usb_product": "Corne v4",
+      "physical_side": "not yet identified"
+    }
+  ],
+  "other_half_status": "awaiting USB connection and bootloader"
+}
