@@ -1,0 +1,28 @@
+name: Build Corne firmware
+on:
+  push:
+    paths: ['keymap/**', 'scripts/build.sh', 'qmk-revision.txt', '.github/workflows/build.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install compiler and QMK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
+          python -m pip install qmk==1.2.0
+      - name: Build pinned QMK firmware
+        run: bash scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corne-v4.1-chance
+          path: firmware/corne-v4.1-chance.uf2
+
