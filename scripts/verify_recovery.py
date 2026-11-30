@@ -8,8 +8,8 @@ import sys
 
 root = Path(__file__).resolve().parent.parent
 if len(sys.argv) != 3:
-    raise SystemExit('Usage: verify_recovery.py firmware.uf2 firmware.elf')
-uf2, elf = map(Path, sys.argv[1:])
+    raise SystemExit('Usage: verify_recovery.py firmware.uf2 firmware.elf|--structure-only')
+uf2 = Path(sys.argv[1])
 data = uf2.read_bytes()
 assert len(data) % 512 == 0, 'Incomplete UF2 blocks'
 memory = {}
@@ -23,6 +23,10 @@ for offset in range(0, len(data), 512):
     for i, value in enumerate(block[32:32 + size]):
         memory[address + i] = value
 
+if sys.argv[2] == '--structure-only':
+    print('PASS: RP2040 UF2 structure validated.')
+    raise SystemExit(0)
+elf = Path(sys.argv[2])
 symbols = subprocess.check_output(['arm-none-eabi-nm', '-S', '--defined-only', str(elf)], text=True)
 entry = next(line.split() for line in symbols.splitlines() if line.split()[-1] == 'keymaps')
 address, size = int(entry[0], 16), int(entry[1], 16)

@@ -53,7 +53,7 @@ bash scripts/build.sh
 
 The result is `firmware/corne-v4.1-chance.uf2`. Build dependencies stay in `.build/` and are ignored by Git. Set `QMK_DIR` to reuse a checkout at the pinned revision.
 
-The build checks the RP2040 UF2 structure and compares all 294 physical key positions across seven layers against the recovered matrix, allowing only the documented Shift changes and RGB keycode translations.
+Every build checks the RP2040 UF2 structure. The initial build also passed a comparison of all 294 physical key positions across seven layers against the recovered matrix, allowing only the documented Shift changes and RGB keycode translations. Run `VERIFY_RECOVERY=1 bash scripts/build.sh` to repeat that baseline comparison. Leave that option off after making intentional keymap changes.
 
 ## Flash both halves
 

@@ -16,10 +16,18 @@ if [[ "$(git -C "$qmk_dir" rev-parse HEAD)" != "$revision" ]]; then
 fi
 git -C "$qmk_dir" submodule update --init --depth 1 lib/chibios lib/chibios-contrib lib/printf lib/pico-sdk lib/lufa
 mkdir -p "$qmk_dir/keyboards/crkbd/keymaps/chance"
-cp "$repo_dir/keymap/"* "$qmk_dir/keyboards/crkbd/keymaps/chance/"
+for source_file in "$repo_dir/keymap/"*; do
+  target_file="$qmk_dir/keyboards/crkbd/keymaps/chance/$(basename "$source_file")"
+  if ! cmp -s "$source_file" "$target_file"; then
+    cp "$source_file" "$target_file"
+  fi
+done
 (cd "$qmk_dir" && qmk compile -kb crkbd/rev4_1/standard -km chance)
 mkdir -p "$repo_dir/firmware"
 cp "$qmk_dir/crkbd_rev4_1_standard_chance.uf2" "$repo_dir/firmware/corne-v4.1-chance.uf2"
-python3 "$repo_dir/scripts/verify_recovery.py" "$repo_dir/firmware/corne-v4.1-chance.uf2" "$qmk_dir/.build/crkbd_rev4_1_standard_chance.elf"
+python3 "$repo_dir/scripts/verify_recovery.py" "$repo_dir/firmware/corne-v4.1-chance.uf2" --structure-only
+if [[ "${VERIFY_RECOVERY:-0}" == 1 ]]; then
+  python3 "$repo_dir/scripts/verify_recovery.py" "$repo_dir/firmware/corne-v4.1-chance.uf2" "$qmk_dir/.build/crkbd_rev4_1_standard_chance.elf"
+fi
 echo "Built $repo_dir/firmware/corne-v4.1-chance.uf2"
 
