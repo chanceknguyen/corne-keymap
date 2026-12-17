@@ -14,7 +14,8 @@ REPO = Path(__file__).resolve().parent.parent
 LAYERS, ROWS, COLS = 10, 8, 7
 ENCODER_PUSH = {(2, 6): 0x00A8, (5, 6): 0x00D3}
 BT0, BT1, BT2, NEXT_BT, PREV_BT, CLR_BT, USB_BLE_SWITCH, CLR_PEER = range(0x7E00, 0x7E08)
-FUN_LAYER_EXTRAS = {(3, 0): BT0, (3, 1): BT1, (3, 2): BT2, (0, 0): USB_BLE_SWITCH, (1, 0): CLR_BT}
+KC_LSFT = 0xE1
+FUN_LAYER_EXTRAS = {(1, 0): BT0, (2, 0): BT1, (3, 0): BT2, (0, 0): USB_BLE_SWITCH, (3, 1): CLR_BT}
 MODS = {"LCTL": 0x01, "LSFT": 0x02, "LALT": 0x04, "LGUI": 0x08}
 NO_RGB_ON_CORNIX = "RM_"
 TAPPING_TERM, PERMISSIVE_HOLD, HOLD_ON_OTHER_KEY_PRESS, CHORDAL_HOLD, FLOW_TAP = 7, 22, 23, 26, 27
@@ -83,7 +84,7 @@ def target_matrix():
             row, col = cornix_position(i)
             matrix[layer][row][col] = encode(token, keycodes, layer_index)
     for (row, col), code in FUN_LAYER_EXTRAS.items():
-        assert matrix[layer_index["FUN"]][row][col] == 0, f"FUN ({row},{col}) is already assigned"
+        assert matrix[layer_index["FUN"]][row][col] in (0, KC_LSFT), f"FUN ({row},{col}) is already assigned"
         matrix[layer_index["FUN"]][row][col] = code
     for layer in matrix:
         for (row, col), code in ENCODER_PUSH.items():

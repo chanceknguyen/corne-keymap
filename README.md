@@ -81,15 +81,17 @@ The timing follows the QMK build: a 200 ms tapping term and a 200 ms quick tap. 
 
 ### Bluetooth and output controls
 
-Hold Delete (the right outer thumb key) and press with the left hand:
+Hold Delete (the right outer thumb key) and press with the left hand. The channel keys match the Bluetooth legends on the stock keycaps:
 
-| Key | Action |
+| Key (stock legend) | Action |
 | --- | --- |
-| Key below left Shift | Bluetooth channel 1 |
-| Key below Z | Bluetooth channel 2 |
-| Key below X | Bluetooth channel 3 |
-| Outer key left of Q | Switch output between USB and Bluetooth |
-| Outer key left of A | Forget the pairing on the current channel |
+| Caps, left of A | Bluetooth channel 1 |
+| Shift, left of Z | Bluetooth channel 2 |
+| Ctrl, below left Shift | Bluetooth channel 3 |
+| Win, below Z | Forget the pairing on the current channel |
+| Tab, left of Q | Switch output between USB and Bluetooth |
+
+While Delete is held, left Shift selects channel 2, so use right Shift for shifted function keys.
 
 To pair another computer, switch to a free channel and pick the Cornix in that computer's Bluetooth settings. To re-pair a channel, select it, forget its pairing, then pair again.
 
