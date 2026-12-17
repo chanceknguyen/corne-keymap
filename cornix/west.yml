@@ -1,0 +1,16 @@
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: hitsmaxft
+      url-base: https://github.com/hitsmaxft
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
+      import: app/west.yml
+    - name: zmk-keyboard-cornix
+      remote: hitsmaxft
+      revision: b2d5712fa3ef43ccbb796d3df1d48b78d59d27df
+  self:
+    path: config

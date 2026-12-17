@@ -67,6 +67,72 @@ Current installation (November 30, 2026): only the left half was reflashed. The 
 
 For future updates, QMK versions can change the split transport. If the halves stop communicating after an update, install the same build on both halves.
 
+## Cornix
+
+The same layout also runs on a Cornix (Jezail Funder) as ZMK firmware. The Cornix ships with RMK + Vial firmware, which can't match the Corne's feel because of an open RMK bug ([rmk-rs/rmk#1402](https://github.com/rmk-rs/rmk/issues/1402)). A home-row mod key pressed while a thumb layer key is still deciding keeps its base-layer action, so Space+K types `k` instead of Down, and Enter+A types `a` instead of `:`.
+
+The ZMK keymap is `cornix/cornix.keymap`. Its seven layers match `keymap/keymap.c`, except that the RGB keys are empty. The Cornix's extra keys work like this:
+
+- The three keys below each bottom row do nothing, except on the function layer.
+- The left encoder turns volume and clicks to mute.
+- The right encoder scrolls and clicks as the middle mouse button.
+
+The timing follows the QMK build: a 200 ms tapping term and a 200 ms quick tap. Home-row mods use `tap-preferred`, ZMK's equivalent of QMK's default. Thumb layer keys use `balanced`, ZMK's equivalent of permissive hold.
+
+### Bluetooth and output controls
+
+Hold Delete (the right outer thumb key) and press with the left hand:
+
+| Key | Action |
+| --- | --- |
+| Key below left Shift | Bluetooth channel 1 |
+| Key below Z | Bluetooth channel 2 |
+| Key below X | Bluetooth channel 3 |
+| Outer key left of Q | Switch output between USB and Bluetooth |
+| Outer key left of A | Forget the pairing on the current channel |
+
+To pair another computer, switch to a free channel and pick the Cornix in that computer's Bluetooth settings. To re-pair a channel, select it, forget its pairing, then pair again.
+
+### Build the Cornix firmware
+
+Builds run in ZMK's Docker image, so only Docker is needed:
+
+```sh
+bash scripts/build-cornix.sh
+```
+
+The firmware lands in `firmware/`: `cornix-left.uf2`, `cornix-right.uf2` and `cornix-settings-reset.uf2`. ZMK and the [Cornix board module](https://github.com/hitsmaxft/zmk-keyboard-cornix) are pinned in `cornix/west.yml`. The first build downloads them into a Docker volume named `cornix-zmk-workspace`, and later builds reuse it.
+
+### Flash the Cornix
+
+Each half is flashed over USB with a data cable. Bluetooth can't install firmware. The Cornix's bootloader can't be overwritten, so a half can always be flashed again.
+
+To enter the bootloader, double-tap the half's reset button. A drive named `cornix` appears. Drag a `.uf2` file onto it and wait for the drive to disappear on its own. If Finder says the drive is read-only, eject it and double-tap reset again.
+
+1. Plug in the left half. Enter the bootloader and drag `cornix-settings-reset.uf2`. Enter the bootloader again and drag `cornix-left.uf2`. Unplug it.
+2. Plug in the right half. Enter the bootloader and drag `cornix-settings-reset.uf2`. Enter the bootloader again and drag `cornix-right.uf2`. Unplug it.
+3. Switch both halves off, then on, so they pair with each other.
+4. On the computer, remove the old Cornix from its Bluetooth settings, then pair the new one.
+
+Never flash `cornix-left.uf2` on the right half. The halves only work as one left and one right.
+
+After flashing, check that both encoders turn the right way. If one is reversed, swap the two values for that encoder in the `ENCODERS` line of `cornix/cornix.keymap` and rebuild.
+
+To change keys without rebuilding, open [ZMK Studio](https://zmk.studio) in Chrome and connect over USB (left half) or Bluetooth. Studio can't change timing, which needs a rebuild and a flash of the left half.
+
+### Going back to stock RMK
+
+The stock RMK V1.6 firmware is `V1.6.zip` in the board module's [rmkfw folder](https://github.com/hitsmaxft/zmk-keyboard-cornix/tree/main/rmkfw). On each half, flash `cornix-settings-reset.uf2`, then that half's stock file. Then re-pair the halves and the computer as above.
+
+On stock RMK, `scripts/cornix_sync.py` writes `keymap/keymap.c` to the keyboard over Bluetooth or USB through Vial's protocol, then reads it back to verify:
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install hidapi
+.venv/bin/python scripts/cornix_sync.py
+```
+
+It sets the closest RMK timing: a 200 ms tapping term with permissive hold. Hold on other key press, chordal hold and flow tap are off, because each of them made typing worse on RMK. `backups/cornix-stock.json` holds the factory keymap and settings. Restore them with `--restore backups/cornix-stock.json`.
+
 ## Original firmware backup
 
 `backups/connected-half-original.bin` is a complete 16 MiB flash image read with `picotool save -a -v`; the save passed verification against the connected controller. Its SHA-256 is in `backups/SHA256SUMS`.
